@@ -69,3 +69,4 @@ public class LootBagItem extends Item {
             tooltip.add(Text.translatable("tooltip.looted.loot_bag.tooltip"));
     }
 }
+//test
