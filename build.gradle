@@ -10,6 +10,7 @@ base {
 	archivesName = project.archives_base_name
 }
 
+
 repositories {
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
@@ -32,7 +33,6 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-	
 }
 
 processResources {
@@ -43,9 +43,6 @@ processResources {
 	}
 }
 
-tasks.withType(JavaCompile).configureEach {
-	it.options.release = 17
-}
 
 java {
 	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
@@ -53,8 +50,12 @@ java {
 	// If you remove this line, sources will not be generated.
 	withSourcesJar()
 
-	sourceCompatibility = JavaVersion.VERSION_17
-	targetCompatibility = JavaVersion.VERSION_17
+	toolchain {
+		languageVersion.set(JavaLanguageVersion.of(21))
+	}
+
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
 }
 
 jar {
@@ -81,4 +82,52 @@ publishing {
 		// The repositories here will be used for publishing your artifact, not for
 		// retrieving dependencies.
 	}
+	loom {
+		splitEnvironmentSourceSets()
+
+		mods {
+			looted {
+				sourceSet sourceSets.main
+				sourceSet sourceSets.client
+			}
+		}
+
+		runConfigs.all {
+			ideConfigGenerated true
+			runDir "../../run"
+		}
+	}
 }
+
+loom {
+    runs {
+        datagen {
+            server()
+            name "Data Generation"
+            vmArg "-Dfabric-api.datagen"
+            vmArg "-Dfabric-api.datagen.output-dir=${file("src/main/generated")}"
+            programArg "--mod"
+            programArg "looted"
+            property "fabric.log.level", "info"
+        }
+    }
+}
+
+sourceSets {
+    main {
+        resources { srcDirs += ["src/main/generated"] }
+    }
+}
+
+sourceSets {
+    main {
+        resources {
+            srcDirs += ["src/main/generated"]
+            exclude ".cache/**"
+        }
+    }
+}
+
+// (optional but nice to have)
+tasks.processResources {duplicatesStrategy = DuplicatesStrategy.EXCLUDE}
+tasks.sourcesJar {duplicatesStrategy = DuplicatesStrategy.EXCLUDE}
