@@ -11,7 +11,7 @@ public class ModSounds {
 
 
     private static SoundEvent registerSoundEvent(String name) {
-        Identifier identifier = new Identifier(Looted.MOD_ID, name);
+        Identifier identifier = Identifier.of(Looted.MOD_ID, name);
         return Registry.register(Registries.SOUND_EVENT, identifier, SoundEvent.of(identifier));
     }
 

@@ -1,7 +1,8 @@
 {
+  "type": "minecraft:chest",
   "pools": [
     {
-      "rolls": { "min": 1, "max": 2 },
+      "rolls": { "min": 1.0, "max": 2.0 },
       "entries": [
         {
           "type": "item",
@@ -10,7 +11,7 @@
           "functions": [
             {
               "function": "set_count",
-              "count": { "min": 1, "max": 3 }
+              "count": { "min": 1.0, "max": 3.0 }
             }
           ]
         },
@@ -21,14 +22,14 @@
           "functions": [
             {
               "function": "set_count",
-              "count": { "min": 1, "max": 2 }
+              "count": { "min": 1.0, "max": 2.0 }
             }
           ]
         },
         {
           "type": "minecraft:tag",
           "name": "looted:music_discs",
-          "weight": 5,
+          "weight": 5.0,
           "expand": true
         }
       ]

@@ -11,7 +11,7 @@ import net.minecraft.util.Identifier;
 
 public class ModItemGroup {
     public static final ItemGroup LOOT_BAG_GROUP = Registry.register(Registries.ITEM_GROUP,
-            new Identifier(Looted.MOD_ID, "loot_bag_group"),
+            Identifier.of(Looted.MOD_ID, "loot_bag_group"),
             FabricItemGroup.builder().displayName(Text.translatable("itemgroup.loot_bag_group"))
                     .icon(() -> new ItemStack(ModItems.EPIC_LOOT_BAG)).entries((displayContext, entries) -> {
                         entries.add(ModItems.COMMON_LOOT_BAG);
